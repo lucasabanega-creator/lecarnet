@@ -67,9 +67,24 @@ test("All eight formats render with structural fixtures",async()=>{
   assert.ok(html.includes("format-"+f.slug));assert.match(html,/Créditos/);assert.match(html,/Fuentes y lectura/);
  }
 });
-test("Newsletter blueprint, consent and six-month retention are explicit",async()=>{
- const html=await readFile("dist/cartas/index.html","utf8");assert.ok(/mailto:hola@casabanega.com\?subject=/.test(html)||/name="email"/.test(html));assert.match(html,/<form name="cartas" method="POST" data-netlify="true"/);assert.doesNotMatch(html,/Una selección mensual/);
+test("Newsletter form, consent and six-month retention are explicit",async()=>{
+ const html=await readFile("dist/cartas/index.html","utf8");
+ assert.match(html,/https:\/\/buttondown.com\/api\/emails\/embed-subscribe\/casabanega/);
+ assert.match(html,/name="email"/);
+ assert.match(html,/name="embed"/);
+ assert.match(html,/Recibir las cartas/);
+ assert.match(html,/Acepto recibir la carta mensual de Casa Banega/);
+ assert.match(html,/o escribí a/);
+ assert.match(html,/mailto:hola@casabanega.com/);
+ assert.doesNotMatch(html,/data-netlify|netlify-honeypot|form-name|Una selección mensual/);
+ const home=await readFile("dist/index.html","utf8");
+ assert.match(home,/https:\/\/buttondown.com\/api\/emails\/embed-subscribe\/casabanega/);
+ assert.doesNotMatch(home,/data-netlify|netlify-honeypot|VITE_NEWSLETTER_ENABLED/);
  const config=await readFile("netlify.toml","utf8");assert.match(config,/context.deploy-preview.environment/);
+ const privacy=await readFile("dist/privacidad/index.html","utf8");
+ assert.match(privacy,/Buttondown/);
+ assert.match(privacy,/sin seguimiento de lectura/);
+ assert.match(privacy,/seis meses/);
 });
 
  test("Public copy contains no pending text, arrows or emoji",async()=>{

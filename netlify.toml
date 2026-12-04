@@ -8,7 +8,6 @@
 
 [context.deploy-preview.environment]
   VITE_DEPLOY_PREVIEW = "true"
-  VITE_NEWSLETTER_ENABLED = "true"
 
 [[headers]]
   for = "/assets/*"

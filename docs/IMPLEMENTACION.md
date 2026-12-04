@@ -11,7 +11,7 @@
 - 404 real según configuración Netlify, y redirección de Experiencias a Selecciones.
 - Menú con Escape y recorrido de foco; video con pausa y movimiento reducido; controles más legibles.
 - Imagen escultórica reducida de unos 2,6 MB a unos 124 KB. Ya no se carga en portada y la versión optimizada se utiliza en Criterio editorial.
-- Integración de solicitudes para cartas preparada para Netlify Forms, con validación, consentimiento, protección antispam y estados de envío/error. El formulario queda desactivado hasta comprobar la recepción; se ofrece contacto por correo.
+- El alta a las cartas es un formulario en la portada y en `/cartas` que envía el correo a Buttondown (`casabanega`). El mailto a hola@casabanega.com queda como vía secundaria. La dirección se guarda solo para enviar la carta, sin seguimiento de lectura.
 
 ## Comandos
 
@@ -27,15 +27,11 @@ El dominio confirmado es https://casabanega.com. Se comprobó respuesta pública
 
 Mantener el flujo de publicación existente. En Netlify: comando `npm run build`, directorio `dist`. Verificar URLs directas de artículos, `/sitemap.xml`, `/robots.txt` y una URL inexistente después de publicar. No crear otro sitio ni cambiar DNS para estas mejoras.
 
-## Activar las cartas
+## Cartas
 
-1. En el sitio de Netlify, habilitar detección de formularios en Forms. La definición pública conserva `data-netlify`, por lo que su procesamiento no quedó confirmado en el despliegue comprobado.
-2. Desplegar: `/cartas` incluye una definición estática oculta del formulario `cartas`, aunque el registro público todavía esté apagado.
-3. Configurar `VITE_NEWSLETTER_ENABLED=true` y volver a compilar/desplegar.
-4. Enviar una solicitud autorizada y comprobar su presencia en Netlify Forms, incluyendo Spam si corresponde. Verificar también el estado de error.
-5. Conectar la lista a un proveedor de correo si se necesitan envíos automáticos. Netlify Forms registra solicitudes; no envía por sí solo una newsletter ni confirma doble opt-in.
+El formulario publica a `https://buttondown.com/api/emails/embed-subscribe/casabanega` con `method="post"`, `name="email"` y el campo oculto `embed=1` que pide la documentación de Buttondown. No usa `fetch`: el envío es un POST nativo del navegador, en una pestaña nueva, para que el lector pueda completar una verificación si Buttondown la pide. La documentación actual de Buttondown no define un honeypot propio; el antispam queda a cargo del firewall de Buttondown.
 
-La integración sigue la documentación de Netlify: https://docs.netlify.com/manage/forms/setup/
+La página pública de la lista es https://buttondown.com/casabanega. Ya no se usa Netlify Forms ni la variable `VITE_NEWSLETTER_ENABLED`.
 
 ## Medición pendiente de cuentas
 
