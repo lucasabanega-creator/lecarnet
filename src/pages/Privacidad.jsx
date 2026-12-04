@@ -11,7 +11,8 @@ export default function Privacidad(){
   <h2>Para qué se usan</h2>
   <p>El correo y el mensaje se usan para responder y, cuando alguien pide las cartas, para enviar la carta.</p>
   <h2>Conservación</h2>
-  <p>Los pedidos de las cartas se conservan durante seis meses desde su recepción, o hasta que la persona solicite la baja o la eliminación de sus datos, si ocurre antes. El contacto para ejercer esos derechos es hola@casabanega.com.</p>
+  <p>La dirección que dejás en el formulario de las cartas se conserva en Buttondown hasta que te des de baja.</p>
+  <p>El correo y los mensajes enviados a hola@casabanega.com se conservan durante seis meses desde su recepción, o hasta que la persona solicite la baja o la eliminación de sus datos, si ocurre antes. El contacto para ejercer esos derechos es hola@casabanega.com.</p>
   <h2>Alojamiento y servicios de terceros</h2>
   <p>El sitio está alojado en Netlify, que procesa datos técnicos de las visitas para entregar las páginas y proteger el servicio.</p>
   <p>Las tipografías se cargan desde Adobe Fonts y Google Fonts. Al abrir una página, esos servicios reciben la dirección IP y datos técnicos del navegador. El código del sitio no instala cookies propias ni incorpora herramientas de analítica o publicidad.</p>

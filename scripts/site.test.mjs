@@ -84,7 +84,11 @@ test("Newsletter form, consent and six-month retention are explicit",async()=>{
  const privacy=await readFile("dist/privacidad/index.html","utf8");
  assert.match(privacy,/Buttondown/);
  assert.match(privacy,/sin seguimiento de lectura/);
+ assert.match(privacy,/hasta que te des de baja/);
  assert.match(privacy,/seis meses/);
+ const cartasMeta=await readFile("dist/cartas/index.html","utf8");
+ assert.match(cartasMeta,/Se reciben dejando tu correo/);
+ assert.doesNotMatch(cartasMeta,/Se piden por correo a hola@casabanega.com/);
 });
 
  test("Public copy contains no pending text, arrows or emoji",async()=>{
