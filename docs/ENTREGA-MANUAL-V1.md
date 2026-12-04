@@ -64,3 +64,18 @@ Lucas definió seis meses o baja anterior. Cuando se habilite el registro, se de
 ## Publicación
 
 La rama principal y la web pública permanecen intactas. No se fusionó la PR ni se publicó en producción. La aprobación de Lucas sigue pendiente.
+
+## Medición externa del preview con los textos finales
+
+Informe móvil: https://pagespeed.web.dev/analysis/https-deploy-preview-2--le-carnet-netlify-app/0q3bijrqg8yastyqswia2m?form_factor=mobile
+
+Resultado observado el 4/12/2026: rendimiento 47, accesibilidad 100, buenas prácticas 96 y SEO 66. FCP 2,3s; LCP 5,9s; TBT 1270ms; CLS 0. La penalización SEO visible corresponde al bloqueo de indexación intencional del preview: no se debe quitar para mejorar la puntuación.
+
+El diagnóstico atribuye 1628KiB de transferencia y 1639ms de CPU al entorno de colaboración Netlify, frente a 237ms del archivo JavaScript de la publicación. También señala las hojas de fuentes como bloqueo de renderización. El preview incluye la barra de Netlify y no representa una medición limpia del sitio de producción.
+
+La portada final se comprobó sin flechas ni marcadores y se inspeccionó visualmente. El intento de aplicar los siete anchos en la sesión final no modificó el ancho observado (539px); no se presenta como una nueva validación de todos los breakpoints.
+
+El acceso al panel de Netlify está bloqueado por falta de sesión: el flujo de acceso llegó al formulario de inicio de GitHub para Netlify. No se cambiaron ajustes de cuenta, no se aceptaron permisos nuevos ni se publicaron cambios en producción.
+
+
+Se adelantó la solicitud de la fuente serif normal que el informe observó en uso y se retiraron las hojas de tipografías de la ruta de bloqueo de renderización, conservando el embed oficial de Adobe, respaldo sin JavaScript y las fuentes de sistema. No se alojaron archivos de Adobe ni se modificó la licencia. El resultado de esta optimización debe volver a medirse; no se presenta como una puntuación mejorada sin comprobarla.
