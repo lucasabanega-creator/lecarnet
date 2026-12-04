@@ -2,47 +2,68 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir, stat, access } from "node:fs/promises";
 import { join } from "node:path";
-const origin="https://casabanega.com";
-async function collect(dir){const paths=[];for(const entry of await readdir(dir,{withFileTypes:true})){const p=join(dir,entry.name);if(entry.isDirectory())paths.push(...await collect(p));else if(p.endsWith('.html'))paths.push(p);}return paths;}
-const pages=await collect('dist');
-test("Every public page ships content, unique metadata and crawlable internal destinations",async()=>{
-  const titles=new Set();
-  for(const file of pages){
-    const html=await readFile(file,'utf8');
-    assert.match(html,/<h1[\s>]/,file);
-    assert.match(html,/<div id="root"><div/,file);
-    const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,file);assert.ok(!titles.has(title),`Repeated title: ${title}`);titles.add(title);
-    assert.match(html,/<meta property="og:image" content="https:\/\/casabanega.com\/[^\"]+"/);
-    const canonical=html.match(/rel="canonical" href="([^\"]+)"/)?.[1];assert.ok(canonical?.startsWith(origin));assert.ok(!/[?#]/.test(canonical));
-    for(const match of html.matchAll(/(?:href|src)="([^\"]+)"/g)){
-      const raw=match[1].replaceAll('&amp;','&');
-      if(!raw.startsWith('/') || raw.startsWith('//'))continue;
-      const url=new URL(raw,origin);if(url.pathname==='/404')continue;
-      const target=join('dist',decodeURIComponent(url.pathname));
-      try{const info=await stat(target);if(info.isDirectory())await access(join(target,'index.html'));}catch{assert.fail(`${file}: missing local resource ${raw}`);}
-    }
-    for(const schema of html.matchAll(/<script type="application\/ld\+json" data-page-schema="true">(.*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(schema[1]));
+import { execFileSync } from "node:child_process";
+import { validateContent } from "./content-validation.mjs";
+import { redirectedPath } from "./redirects.mjs";
+import { PIEZAS, PUBLICADAS, UNIVERSOS, FORMATOS, COPY, PRINCIPIOS, MANIFIESTO } from "../src/data/editorial.js";
+async function collect(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())out.push(...await collect(p));else if(p.endsWith(".html"))out.push(p);}return out;}
+const pages=await collect("dist");
+test("Every route has prerendered content, a canonical URL and valid local links",async()=>{
+ const titles=new Set();
+ for(const file of pages){
+  const html=await readFile(file,"utf8");
+  assert.match(html,/<h1[\s>]/,file);assert.match(html,/<html lang="es-AR">/);
+  const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,file);assert.ok(!titles.has(title),title);titles.add(title);
+  assert.match(html,/rel="canonical" href="https:\/\/casabanega.com\/(?:[^"]*\/)?"/);
+  for(const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+   if(!url.startsWith("/")||url.startsWith("//"))continue;
+   const target=join("dist",new URL(url,"https://casabanega.com").pathname);
+   try{const info=await stat(target);if(info.isDirectory())await access(join(target,"index.html"));}catch{assert.fail(file+": missing "+url);}
   }
+  for(const [,json] of html.matchAll(/<script type="application\/ld\+json" data-page-schema="true">(.*?)<\/script>/g))JSON.parse(json);
+ }
 });
-test("Sitemap only contains generated public pages; errors are noindex",async()=>{
-  const sitemap=await readFile('dist/sitemap.xml','utf8');
-  const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,pages.length-1);assert.ok(!urls.some(u=>u.includes('/experiencias') || u.includes('/404')));
-  for(const url of urls)await access(join('dist',new URL(url).pathname,'index.html'));
-  const error=await readFile('dist/404.html','utf8');assert.match(error,/name="robots" content="noindex, follow"/);
-  assert.match(await readFile('netlify.toml','utf8'),/status = 404/);
+test("Richemont is archived, absent from pages and client JS, and redirects directly",async()=>{
+ const archive=JSON.parse(await readFile("archive/richemont-crecer-y-conservar-margen.json","utf8"));assert.equal(archive.estado,"oculta");assert.ok(archive.cuerpo.length);
+ for(const file of pages)assert.doesNotMatch(await readFile(file,"utf8"),/richemont-crecer-y-conservar-margen|Crecer y conservar el margen/);
+ for(const name of await readdir("dist/assets"))if(name.endsWith(".js"))assert.doesNotMatch(await readFile("dist/assets/"+name,"utf8"),/Richemont|30,5%/);
+ assert.equal(redirectedPath("/notas/richemont-crecer-y-conservar-margen/"),"/fashion-beauty/");
+ assert.equal(redirectedPath("/notas/richemont-crecer-y-conservar-margen"),"/fashion-beauty/");
+ assert.equal(redirectedPath("/gastronomia/casa-cavia"),"/gastronomy-art-of-living/casa-cavia/");
 });
-test("Editorial promises and newsletter fallback are explicit",async()=>{
-  const home=await readFile('dist/index.html','utf8');
-  assert.doesNotMatch(home,/Próximamente|Notas sobre rosa y oud|Buscar|Objetos hechos para envejecer/);
-  assert.match(home,/richemont-crecer-y-conservar-margen/);assert.match(home,/hermes-vitrina-como-relato/);assert.match(home,/bvlgari-del-hotel-al-objeto/);
-  assert.match(home,/mailto:hola@casabanega.com\?subject=/);
-  assert.ok((await stat('public/sculpture-1600.jpg')).size<400000);
+test("Sitemap matches published routes and includes lastmod",async()=>{
+ const xml=await readFile("dist/sitemap.xml","utf8"),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(urls.length,pages.length-1);assert.equal((xml.match(/<lastmod>/g)||[]).length,urls.length);
+ assert.doesNotMatch(xml,/richemont|formato=|\/404/);for(const url of urls)await access(join("dist",new URL(url).pathname,"index.html"));
 });
-
-test("Five researched reviews are published with sources, directions and image attribution",async()=>{
-  for(const slug of ["la-patisserie-recoleta","presencia-gran-cafe","casa-cavia","amayta","shelter-coffee"]){
-    const html=await readFile(`dist/gastronomia/${slug}/index.html`,"utf8");
-    assert.match(html,/Reseña documental/);assert.match(html,/Antes de ir/);assert.match(html,/Dirección/);assert.match(html,/Fuente de imagen/);assert.match(html,/google.com\/maps\/search/);
-    assert.ok((await stat(`public/gastronomia/${slug}.jpg`)).size<500000);
-  }
+test("Manifesto appears in full only on philosophy; selection pages contain no visit actions",async()=>{
+ const home=await readFile("dist/index.html","utf8"),philosophy=await readFile("dist/filosofia/index.html","utf8");
+ for(const paragraph of MANIFIESTO){assert.ok(philosophy.includes(paragraph));assert.ok(!home.includes(paragraph));}
+ for(const p of PUBLICADAS){const html=await readFile(`dist/${p.universo}/${p.slug}/index.html`,"utf8");assert.doesNotMatch(html,/Antes de ir|Consultar reservas|Ver el menú|Ver ubicación en el mapa/);assert.match(html,/Créditos/);assert.match(html,/Fuentes y lectura/);}
+ assert.doesNotMatch(home,/<video|hero-wash|manifesto/);
+});
+test("Production is blocked by missing editorial content; preview reports every marker",()=>{
+ const content={PIEZAS,UNIVERSOS,COPY,PRINCIPIOS};
+ assert.ok(validateContent(content,{production:true}).errors.length);
+ assert.equal(validateContent(content).errors.length,0);
+ assert.equal(validateContent(content).markers.length,68);
+ assert.throws(()=>execFileSync(process.execPath,["scripts/validate-content.mjs"],{env:{...process.env,CONTEXT:"production"},stdio:"pipe"}));
+});
+test("Invalid taxonomy, duplicate slugs and unlabeled generated images fail validation",()=>{
+ const p=PUBLICADAS[0],content={PIEZAS:[{...p,universo:"invalid"}],UNIVERSOS,COPY,PRINCIPIOS};assert.ok(validateContent(content).errors.some(e=>e.includes("universo inválido")));
+ assert.ok(validateContent({...content,PIEZAS:[p,p]}).errors.some(e=>e.includes("duplicado")));
+ assert.ok(validateContent({...content,PIEZAS:[{...p,fotoPrincipal:{src:"/test.jpg",alt:"fixture",generada:true}}]}).errors.some(e=>e.includes("generada")));
+});
+test("All eight formats render with structural fixtures",async()=>{
+ const React=await import("react"),{renderToStaticMarkup}=await import("react-dom/server"),{StaticRouter}=await import("react-router-dom/server.js");
+ const { ArticleTemplate }=await import("../.prerender/entry-server.js");
+ for(const f of FORMATOS){
+  const p={...PUBLICADAS[0],formato:f.slug,cuerpo:[{titulo:"Fixture",pregunta:"Fixture",respuesta:"Fixture",cita:"Fixture",autor:"Fixture"}],perfil:{Fixture:"Fixture"},items:[{titular:"Fixture",texto:"Fixture"}],imagenes:[],referencias:["Fixture"]};
+  const html=renderToStaticMarkup(React.createElement(StaticRouter,{location:"/fixture"},React.createElement(ArticleTemplate,{piece:p})));
+  assert.ok(html.includes("format-"+f.slug));assert.match(html,/Créditos/);assert.match(html,/Fuentes y lectura/);
+ }
+});
+test("Newsletter is off by default with a static Netlify blueprint and no delivery promises",async()=>{
+ const html=await readFile("dist/cartas/index.html","utf8");assert.match(html,/mailto:hola@casabanega.com\?subject=/);assert.match(html,/<form name="cartas" method="POST" data-netlify="true"/);assert.doesNotMatch(html,/Una selección mensual/);
+ const config=await readFile("netlify.toml","utf8");assert.match(config,/context.deploy-preview.environment/);
 });
