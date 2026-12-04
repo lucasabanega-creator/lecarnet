@@ -1,6 +1,7 @@
+import { COPY } from "./data/editorial";
 export const SITE = {
   name: "Casa Banega",
-  description: "Una publicación de Lucas Banega sobre cultura del lujo, objetos y las decisiones que construyen valor de marca. Desde Buenos Aires.",
+  description: COPY.homeDescription,
   url: (import.meta.env.VITE_SITE_URL || "https://casabanega.com").replace(/\/$/, ""),
   image: "/social-card.png",
 };
