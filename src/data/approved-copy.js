@@ -16,7 +16,7 @@ export default {
     "verificacion": "Los datos operativos de lugares y productos pueden cambiar. Las fichas conservan su fecha de revisión y el enlace al canal oficial. Las observaciones y los pedidos de corrección pueden enviarse a hola@casabanega.com.",
     "cartasTitle": "Una carta con las lecturas de la casa.",
     "cartasLead": "Cada carta reúne lecturas e historias de Casa Banega, con sus fuentes citadas.",
-    "cartasDescription": "Las cartas de Casa Banega reúnen lecturas e historias de la publicación, con sus fuentes. Se piden por correo a hola@casabanega.com.",
+    "cartasDescription": "Las cartas de Casa Banega reúnen lecturas e historias de la publicación, con sus fuentes. Se reciben dejando tu correo.",
     "consentimiento": "Autorizo a Casa Banega a guardar mi correo para registrar el pedido de las cartas, y leí la información de privacidad.",
     "revistaTitle": "La revista",
     "revistaLead": "Historias sobre cultura y arte de vivir, ordenadas por universo y por formato, con las fuentes enlazadas en cada pieza.",

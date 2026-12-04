@@ -11,8 +11,7 @@ for(const pathname of [...routes,"/404"]){
   for(const [key,value] of Object.entries(social))tags.push(`<meta property="${key}" content="${escape(value)}">`);
   for(const [key,value] of Object.entries({card:"summary_large_image",title:meta.title,description:meta.socialDescription || meta.description,image:meta.image}))tags.push(`<meta name="twitter:${key}" content="${escape(value)}">`);
   if(meta.structuredData)tags.push(`<script type="application/ld+json" data-page-schema="true">${JSON.stringify(meta.structuredData).replaceAll("<","\\u003c")}</script>`);
-  const blueprint=pathname==="/cartas" ? '<form name="cartas" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="cartas"><input name="bot-field"><input type="email" name="email"><input type="checkbox" name="consentimiento" value="si"></form>' : "";
-  const output=template.replace(/<title>[\s\S]*?<\/title>/,"").replace(/<meta\s+name="description"[\s\S]*?\/>/,"").replace("</head>",`${tags.join("\n")}\n</head>`).replace('<div id="root"></div>',`<div id="root">${html}</div>`).replace("</body>",`${blueprint}</body>`);
+  const output=template.replace(/<title>[\s\S]*?<\/title>/,"").replace(/<meta\s+name="description"[\s\S]*?\/>/,"").replace("</head>",`${tags.join("\n")}\n</head>`).replace('<div id="root"></div>',`<div id="root">${html}</div>`);
   if(!preview && output.includes("[PENDIENTE — Redactor:")) throw new Error(`Marcador pendiente en ${pathname}`);
   const target=pathname==="/" ? "dist/index.html" : pathname==="/404" ? "dist/404.html" : `dist${pathname}/index.html`;
   await mkdir(target.slice(0,target.lastIndexOf("/")),{recursive:true});await writeFile(target,output.replace(/[ \t]+$/gm,""));
