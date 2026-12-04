@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import { SITE, absoluteUrl, canonicalPath } from "../site";
 export const MetadataContext = createContext(null);
 export function resolveMeta(meta, pathname, origin = SITE.url) {
-  return { ...meta, title:meta.title || "Casa Banega — Cultura del lujo y decisiones de marca", description:meta.description || SITE.description,
-    image:absoluteUrl(meta.image || SITE.image,origin), url:absoluteUrl(canonicalPath(pathname),origin), type:meta.type || "website", noindex:Boolean(meta.noindex) || !origin };
+  return { ...meta, title:meta.title || "Casa Banega", description:meta.description || SITE.description,
+    image:absoluteUrl(meta.image || SITE.image,origin), url:absoluteUrl(canonicalPath(pathname),origin), type:meta.type || "website", noindex:Boolean(meta.noindex) || import.meta.env.VITE_DEPLOY_PREVIEW === "true" || !origin };
 }
 function setMeta(attr,key,value) {
   let el=document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -12,7 +12,7 @@ function setMeta(attr,key,value) {
   el.setAttribute("content",value);
 }
 export function useDocumentMeta(input) {
-  const collector=useContext(MetadataContext), {pathname}=useLocation();
+  const collector=useContext(MetadataContext), {pathname,search}=useLocation();
   if (collector) Object.assign(collector,input);
   const serialized=JSON.stringify(input);
   useEffect(()=>{
@@ -27,5 +27,5 @@ export function useDocumentMeta(input) {
     canonical.href=meta.url;
     document.querySelectorAll('script[data-page-schema]').forEach(el=>el.remove());
     if (meta.structuredData) {const script=document.createElement("script");script.type="application/ld+json";script.dataset.pageSchema="true";script.textContent=JSON.stringify(meta.structuredData);document.head.appendChild(script);}
-  },[serialized,pathname]);
+  },[serialized,pathname,search]);
 }
