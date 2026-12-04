@@ -1,4 +1,4 @@
-import { RESENAS } from "./reviews";
+import { RESENAS } from "./reviews.js";
 
 export const CATEGORIAS = {
   experiencias: {
