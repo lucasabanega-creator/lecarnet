@@ -71,25 +71,25 @@
 
 [[redirects]]
   from = "/gastronomia/shelter-coffee"
-  to = "/gastronomy-art-of-living/shelter-coffee/"
+  to = "/gastronomy-art-of-living/the-shelter-coffee/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/gastronomia/shelter-coffee/"
-  to = "/gastronomy-art-of-living/shelter-coffee/"
+  to = "/gastronomy-art-of-living/the-shelter-coffee/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/perfumes/eau-parfumee-the-imperial"
-  to = "/fashion-beauty/eau-parfumee-the-imperial/"
+  to = "/fashion-beauty/bvlgari-eau-parfumee-the-imperial/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/perfumes/eau-parfumee-the-imperial/"
-  to = "/fashion-beauty/eau-parfumee-the-imperial/"
+  to = "/fashion-beauty/bvlgari-eau-parfumee-the-imperial/"
   status = 301
   force = true
 
@@ -102,6 +102,42 @@
 [[redirects]]
   from = "/gastronomia/nano-cafe/"
   to = "/gastronomy-art-of-living/nano-cafe/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fashion-beauty/hermes-vitrina-como-relato"
+  to = "/fashion-beauty/leila-menchari-vitrinas-de-hermes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fashion-beauty/hermes-vitrina-como-relato/"
+  to = "/fashion-beauty/leila-menchari-vitrinas-de-hermes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomy-art-of-living/shelter-coffee"
+  to = "/gastronomy-art-of-living/the-shelter-coffee/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomy-art-of-living/shelter-coffee/"
+  to = "/gastronomy-art-of-living/the-shelter-coffee/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fashion-beauty/eau-parfumee-the-imperial"
+  to = "/fashion-beauty/bvlgari-eau-parfumee-the-imperial/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fashion-beauty/eau-parfumee-the-imperial/"
+  to = "/fashion-beauty/bvlgari-eau-parfumee-the-imperial/"
   status = 301
   force = true
 
@@ -155,13 +191,13 @@
 
 [[redirects]]
   from = "/notas/hermes-vitrina-como-relato"
-  to = "/fashion-beauty/hermes-vitrina-como-relato/"
+  to = "/fashion-beauty/leila-menchari-vitrinas-de-hermes/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/notas/hermes-vitrina-como-relato/"
-  to = "/fashion-beauty/hermes-vitrina-como-relato/"
+  to = "/fashion-beauty/leila-menchari-vitrinas-de-hermes/"
   status = 301
   force = true
 

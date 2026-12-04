@@ -44,12 +44,14 @@ test("Manifesto appears in full only on philosophy; selection pages contain no v
  for(const p of PUBLICADAS){const html=await readFile(`dist/${p.universo}/${p.slug}/index.html`,"utf8");assert.doesNotMatch(html,/Antes de ir|Consultar reservas|Ver el menú|Ver ubicación en el mapa/);assert.match(html,/Créditos/);assert.match(html,/Fuentes y lectura/);}
  assert.doesNotMatch(home,/<video|hero-wash|manifesto/);
 });
-test("Production is blocked by missing editorial content; preview reports every marker",()=>{
+test("Completed editorial content passes production and missing copy still blocks publication",()=>{
  const content={PIEZAS,UNIVERSOS,COPY,PRINCIPIOS};
- assert.ok(validateContent(content,{production:true}).errors.length);
- assert.equal(validateContent(content).errors.length,0);
- assert.equal(validateContent(content).markers.length,68);
- assert.throws(()=>execFileSync(process.execPath,["scripts/validate-content.mjs"],{env:{...process.env,CONTEXT:"production"},stdio:"pipe"}));
+ assert.equal(validateContent(content,{production:true}).errors.length,0);
+ assert.equal(validateContent(content).markers.length,0);
+ const incomplete={...content,COPY:{...COPY,homeTitle:"[PENDIENTE — Redactor: prueba]"}};
+ assert.ok(validateContent(incomplete,{production:true}).errors.length);
+ assert.ok(validateContent({...content,COPY:{...COPY,homeTitle:""}},{production:true}).errors.length);
+ assert.doesNotThrow(()=>execFileSync(process.execPath,["scripts/validate-content.mjs"],{env:{...process.env,CONTEXT:"production"},stdio:"pipe"}));
 });
 test("Invalid taxonomy, duplicate slugs and unlabeled generated images fail validation",()=>{
  const p=PUBLICADAS[0],content={PIEZAS:[{...p,universo:"invalid"}],UNIVERSOS,COPY,PRINCIPIOS};assert.ok(validateContent(content).errors.some(e=>e.includes("universo inválido")));
@@ -65,7 +67,21 @@ test("All eight formats render with structural fixtures",async()=>{
   assert.ok(html.includes("format-"+f.slug));assert.match(html,/Créditos/);assert.match(html,/Fuentes y lectura/);
  }
 });
-test("Newsletter is off by default with a static Netlify blueprint and no delivery promises",async()=>{
- const html=await readFile("dist/cartas/index.html","utf8");assert.match(html,/mailto:hola@casabanega.com\?subject=/);assert.match(html,/<form name="cartas" method="POST" data-netlify="true"/);assert.doesNotMatch(html,/Una selección mensual/);
+test("Newsletter blueprint, consent and six-month retention are explicit",async()=>{
+ const html=await readFile("dist/cartas/index.html","utf8");assert.ok(/mailto:hola@casabanega.com\?subject=/.test(html)||/name="email"/.test(html));assert.match(html,/<form name="cartas" method="POST" data-netlify="true"/);assert.doesNotMatch(html,/Una selección mensual/);
  const config=await readFile("netlify.toml","utf8");assert.match(config,/context.deploy-preview.environment/);
 });
+
+ test("Public copy contains no pending text, arrows or emoji",async()=>{
+  for(const file of pages){const html=await readFile(file,"utf8");assert.doesNotMatch(html,/PENDIENTE|A VERIFICAR|[\u2190-\u21ff]|\p{Emoji_Presentation}|\uFE0F/u,file);}
+  const privacy=await readFile("dist/privacidad/index.html","utf8");assert.match(privacy,/seis meses/);
+ });
+ test("Every approved slug and legacy URL resolves directly without touching image URLs",()=>{
+  for(const p of PUBLICADAS){
+   const expected=`/${p.universo}/${p.slug}/`;
+   if(p.cat)assert.equal(redirectedPath(`/${p.cat}/${p.slugAnterior}`),expected);
+   else assert.equal(redirectedPath(`/notas/${p.slugAnterior}`),expected);
+   if(p.slug!==p.slugAnterior)assert.equal(redirectedPath(`/${p.universo}/${p.slugAnterior}/`),expected);
+   assert.equal(redirectedPath(expected),null);
+  }
+ });

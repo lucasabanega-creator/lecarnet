@@ -20,8 +20,8 @@ export function useDocumentMeta(input) {
     document.title=meta.title;
     setMeta("name","description",meta.description);
     setMeta("name","robots",meta.noindex ? "noindex, follow" : "index, follow");
-    for (const [key,value] of Object.entries({title:meta.title,description:meta.description,type:meta.type,url:meta.url,image:meta.image,site_name:SITE.name,locale:"es_AR"})) setMeta("property",`og:${key}`,value);
-    for (const [key,value] of Object.entries({card:"summary_large_image",title:meta.title,description:meta.description,image:meta.image})) setMeta("name",`twitter:${key}`,value);
+    for (const [key,value] of Object.entries({title:meta.title,description:meta.socialDescription || meta.description,type:meta.type,url:meta.url,image:meta.image,site_name:SITE.name,locale:"es_AR"})) setMeta("property",`og:${key}`,value);
+    for (const [key,value] of Object.entries({card:"summary_large_image",title:meta.title,description:meta.socialDescription || meta.description,image:meta.image})) setMeta("name",`twitter:${key}`,value);
     let canonical=document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}
     canonical.href=meta.url;

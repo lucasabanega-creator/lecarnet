@@ -1,186 +1,66 @@
-# Casa Banega — revisión Manual v1.0
+# Casa Banega — entrega de revisión del Manual v1.0
 
-Fecha: 4 de diciembre de 2026. Rama: `codex/manual-editorial-v1`.
+Fecha: 4 de diciembre de 2026.
+Rama: `codex/manual-editorial-v1`.
+Preview: https://deploy-preview-2--le-carnet.netlify.app/
+PR: https://github.com/lucasabanega-creator/lecarnet/pull/2
 
-## Base comprobada
+## Cambios completados
 
-Repositorio: https://github.com/lucasabanega-creator/lecarnet
+- Integrado `textos-web-v1.md`, entrega de Redactor del 4/12. No quedan marcadores públicos de texto.
+- Lema definitivo: «Una perspectiva sobre la cultura y el arte de vivir.»; portada sin manifiesto.
+- Cuerpos completos de La casa y Criterio editorial, seis principios y manifiesto literal en `/filosofia/`.
+- Textos de Cartas, consentimiento descriptivo, listados y universos; mensaje aprobado para universos vacíos.
+- Nueve bajadas entre 25 y 50 palabras, nueve títulos SEO y metas; notas de Menchari y Bvlgari ampliadas a 414 y 366 palabras.
+- Tres slugs nuevos aplicados y redirecciones antiguas apuntando al destino final sin cadenas. No se interceptan rutas de imágenes.
+- Flechas y emojis retirados de enlaces, botones, créditos, navegación e Instagram. Las pruebas impiden reintroducirlos en el HTML público.
+- Tarjeta social regenerada a 1200×630 con lema nuevo, filetes y firma. El generador queda en `scripts/generate-social-card.py`; usa Palatino como corte serif de respaldo, sin redistribuir fuentes de Adobe.
+- Privacidad completada con los servicios técnicos usados y el plazo elegido por Lucas: seis meses desde la recepción del pedido, o baja/eliminación anterior.
+- El formulario se puede mostrar solo en Deploy Preview. Producción siempre conserva el pedido por correo, incluso si hubiera una variable global activada por error. No hay plataforma de envío ni se promete frecuencia.
+- Las imágenes sin derechos documentados se omiten en las páginas; las carpetas de fotos antiguas también se excluyen de la distribución. Se conservan en el repositorio como material pendiente de autorización.
+- Richemont permanece archivado y excluido de HTML, JavaScript y sitemap.
 
-La portada observada en casabanega.com y el archivo `src/pages/Gateway.jsx` de `main` coinciden con la base `75fffcb674b707de1a8b5fadd0a53da6490ff571`. La rama local `codex/rediseno-casa-banega` contiene otra propuesta posterior y no se modificó. La coincidencia del contenido está comprobada; no se ha obtenido de Netlify el SHA del deploy de producción.
+## Verificación
 
-## Implementado
+- Build de producción y build de preview comprobados localmente. No se publicó producción.
+- Diez pruebas automatizadas: HTML prerenderizado, recursos, canónicas, sitemap, ocho formatos, exclusión de Richemont, guardas de contenido, slugs, ausencia de flechas/emojis y privacidad.
+- Se mantiene la protección ante nuevos textos requeridos vacíos o marcadores de Redactor.
+- La versión anterior se inspeccionó en escritorio y móvil; portada sin scroll horizontal en 360, 560, 760, 1100, 1101, 1600 y 1920px. Escape, foco y menú móvil fueron comprobados. La versión con textos finales requiere la revisión visual actualizada.
 
-- Paleta blanca, tokens, Kepler 3 Display, escala de lectura y retícula responsive.
-- Header de dos niveles, cinco universos, menú con Escape, control de foco, bloqueo de scroll e inert en el contenido subyacente; footer de tres columnas.
-- Portada tipográfica, sin video, sin texto sobre imágenes y sin manifiesto.
-- Cinco páginas de universo; filtros por universo y formato; nueve piezas en sus rutas nuevas.
-- Esquema compartido y plantilla para ocho formatos, con fixture de renderizado para cada variante.
-- Manifiesto literal completo en `/filosofia/`. No se redactaron cuerpos editoriales nuevos.
-- Sin reserva, menú, mapa ni bloque «Antes de ir» en fichas.
-- Richemont permanece en `archive/` con estado `oculta`, fuera del HTML, JavaScript público y sitemap.
-- Redirecciones 301 forzadas, canónicas, Article/BreadcrumbList/CollectionPage, sitemap con lastmod, es-AR y prerenderizado de 21 páginas más 404 real.
-- Marcadores de Redactor y control de producción que falla ante pendientes o campos requeridos vacíos. Todos los previews llevan noindex.
-- Formulario `cartas` preservado; variable activada únicamente en la configuración del contexto Deploy Preview. El build local de preview conserva el pedido por correo por defecto.
-- Imágenes con dimensiones reales, créditos y derechos pendientes declarados; Nano no se amplía como foto principal. Las miniaturas solo aparecen cuando tienen crédito y derechos resueltos.
-- Variantes WebP/JPG a calidad 78 mediante Netlify Image CDN, sin ampliar originales. Se usan anchos 640/960/1440/2400 cuando la fuente los admite; ninguna fuente actual llega a 2400. Fuera de Netlify se conserva la imagen original como respaldo.
-- Los archivos `dist/` son resultados de build y dejan de versionarse.
+## Comprobaciones editoriales realizadas
 
-## Comprobación
+- Nano: Parera 173 y Arcos 1514 aparecen en su Linktree oficial, consultado el 4/12.
+- Blacklab: el perfil del grupo confirma The Shelter Coffee y la dirección Arroyo 940.
+- Amayta: el sitio oficial atribuye el edificio a 1913 y Luis A. Broggi; el texto conserva esa atribución.
+- Casa Cavia: el sitio oficial confirma cocina de estación, huerta en Saavedra y Félix Babini.
+- Bvlgari: la ficha de producto confirma autoría en 2017 y paso a Eau Parfumée en 2026; la página española de la colección confirma Sri Lanka y 1992 para Thé Vert.
+- Menchari: Grand Palais confirma 1978–2013 y la muestra de 2017. La meta se corrigió para evitar atribuir esos dos años al comunicado de Hermès, que no fecha el comienzo.
+- Presencia: el sitio distingue restaurante superior y Gran Café inferior, sobre Alvear y Montevideo. Se retiró el número 1600 de los campos visibles no confirmado en esa fuente.
 
-`npm run build:preview`: correcto; 21 rutas más 404.
+Fuentes:
+- https://linktr.ee/nano.feca
+- https://ar.linkedin.com/company/grupoblacklab
+- https://amayta.com.ar/
+- https://casacavia.com/
+- https://www.presenciarecoleta.com/
+- https://www.bulgari.com/en-us/product/EAU-PARFUMEE-THE-IMPERIAL
+- https://www.bulgari.com/es-es/perfumes/eau-parfumee
+- https://www.grandpalais.fr/fr/programme/hermes-tire-daile
+- https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2020-06/hermes_20200405_lmenchari_fr.pdf
+- https://www.argentina.gob.ar/aaip/datospersonales/derechos
+- https://docs.netlify.com/manage/forms/submissions/
 
-`npm test`: 8 pruebas aprobadas, incluidos enlaces locales, datos estructurados, sitemap, exclusión de Richemont, manifiesto, ocho formatos y bloqueo de producción.
+## Operación de los pedidos de Cartas
 
-`npm run build` en contexto de producción: falla deliberadamente por los textos pendientes.
+Lucas definió seis meses o baja anterior. Cuando se habilite el registro, se debe revisar la fecha de cada pedido y eliminar los vencidos, además de atender las bajas. Esta entrega no afirma haber automatizado una purga en Netlify ni haber eliminado solicitudes existentes. El formulario de producción permanece apagado.
 
-La ejecución local del servidor HTTP fue rechazada por el entorno con `listen EPERM`. Por ese motivo no se afirma haber completado la verificación visual, teclado real, Lighthouse, medición LCP/CLS ni la comprobación de Kepler en Chrome, Firefox y Safari. Estas verificaciones requieren el Deploy Preview accesible.
+## Dependencias externas que siguen abiertas
 
-## Pendientes de Redactor
-
-Los slugs actuales son provisionales. Al recibir los slugs aprobados hay que actualizar la tabla de redirecciones para que cada URL antigua apunte directamente al destino final, sin cadenas.
-
-- [PENDIENTE — Redactor: C-01 H2 Cartas]
-- [PENDIENTE — Redactor: C-01 bajada Cartas]
-- [PENDIENTE — Redactor: C-01 meta descripción Cartas]
-- [PENDIENTE — Redactor: F-01 H1 Selecciones]
-- [PENDIENTE — Redactor: F-01 bajada Selecciones]
-- [PENDIENTE — Redactor: H-02 bajada de la portada]
-- [PENDIENTE — Redactor: H-02 lema de la portada]
-- [PENDIENTE — Redactor: L-01 H1 Revista]
-- [PENDIENTE — Redactor: L-03 intro Revista]
-- [PENDIENTE — Redactor: L-03 meta descripción Revista]
-- [PENDIENTE — Redactor: N-01 amayta slug definitivo]
-- [PENDIENTE — Redactor: N-01 bvlgari-del-hotel-al-objeto slug definitivo]
-- [PENDIENTE — Redactor: N-01 casa-cavia slug definitivo]
-- [PENDIENTE — Redactor: N-01 eau-parfumee-the-imperial slug definitivo]
-- [PENDIENTE — Redactor: N-01 hermes-vitrina-como-relato slug definitivo]
-- [PENDIENTE — Redactor: N-01 la-patisserie-recoleta slug definitivo]
-- [PENDIENTE — Redactor: N-01 nano-cafe slug definitivo]
-- [PENDIENTE — Redactor: N-01 presencia-gran-cafe slug definitivo]
-- [PENDIENTE — Redactor: N-01 shelter-coffee slug definitivo]
-- [PENDIENTE — Redactor: O-01 bajada social-card.png]
-- [PENDIENTE — Redactor: O-01 meta descripción]
-- [PENDIENTE — Redactor: O-01 título SEO]
-- [PENDIENTE — Redactor: P-01 Independencia]
-- [PENDIENTE — Redactor: P-01 Originalidad]
-- [PENDIENTE — Redactor: P-01 Permanencia]
-- [PENDIENTE — Redactor: P-01 Profundidad]
-- [PENDIENTE — Redactor: P-01 Rigor]
-- [PENDIENTE — Redactor: P-01 Sensibilidad]
-- [PENDIENTE — Redactor: P-01 perspectiva]
-- [PENDIENTE — Redactor: P-01 verificación]
-- [PENDIENTE — Redactor: P-02 meta descripción]
-- [PENDIENTE — Redactor: S-01 contenido completo de La casa]
-- [PENDIENTE — Redactor: S-02 Enfoque]
-- [PENDIENTE — Redactor: S-03 meta descripción]
-- [PENDIENTE — Redactor: S-03 título SEO]
-- [PENDIENTE — Redactor: T-02 amayta procedencia]
-- [PENDIENTE — Redactor: T-02 bvlgari-del-hotel-al-objeto procedencia]
-- [PENDIENTE — Redactor: T-02 casa-cavia procedencia]
-- [PENDIENTE — Redactor: T-02 eau-parfumee-the-imperial procedencia]
-- [PENDIENTE — Redactor: T-02 hermes-vitrina-como-relato procedencia]
-- [PENDIENTE — Redactor: T-02 la-patisserie-recoleta procedencia]
-- [PENDIENTE — Redactor: T-02 nano-cafe procedencia]
-- [PENDIENTE — Redactor: T-02 presencia-gran-cafe procedencia]
-- [PENDIENTE — Redactor: T-02 shelter-coffee procedencia]
-- [PENDIENTE — Redactor: T-03 amayta meta descripción]
-- [PENDIENTE — Redactor: T-03 amayta título SEO]
-- [PENDIENTE — Redactor: T-03 bvlgari-del-hotel-al-objeto meta descripción]
-- [PENDIENTE — Redactor: T-03 bvlgari-del-hotel-al-objeto título SEO]
-- [PENDIENTE — Redactor: T-03 casa-cavia meta descripción]
-- [PENDIENTE — Redactor: T-03 casa-cavia título SEO]
-- [PENDIENTE — Redactor: T-03 eau-parfumee-the-imperial meta descripción]
-- [PENDIENTE — Redactor: T-03 eau-parfumee-the-imperial título SEO]
-- [PENDIENTE — Redactor: T-03 hermes-vitrina-como-relato meta descripción]
-- [PENDIENTE — Redactor: T-03 hermes-vitrina-como-relato título SEO]
-- [PENDIENTE — Redactor: T-03 la-patisserie-recoleta meta descripción]
-- [PENDIENTE — Redactor: T-03 la-patisserie-recoleta título SEO]
-- [PENDIENTE — Redactor: T-03 nano-cafe meta descripción]
-- [PENDIENTE — Redactor: T-03 nano-cafe título SEO]
-- [PENDIENTE — Redactor: T-03 presencia-gran-cafe meta descripción]
-- [PENDIENTE — Redactor: T-03 presencia-gran-cafe título SEO]
-- [PENDIENTE — Redactor: T-03 shelter-coffee meta descripción]
-- [PENDIENTE — Redactor: T-03 shelter-coffee título SEO]
-- [PENDIENTE — Redactor: U-02 art-culture meta descripción]
-- [PENDIENTE — Redactor: U-02 fashion-beauty meta descripción]
-- [PENDIENTE — Redactor: U-02 gastronomy-art-of-living meta descripción]
-- [PENDIENTE — Redactor: U-02 places-spaces meta descripción]
-- [PENDIENTE — Redactor: U-02 sport-heritage meta descripción]
-- [PENDIENTE — Redactor: V-01 texto de privacidad]
-
-## Pendientes de Lucas y verificación externa
-
-- Foto horizontal documental luminosa de al menos 2400×1350 para el hero, con crédito y derechos. La clase de hero con fotografía está preparada, sin imagen de reemplazo.
-- Foto de resolución suficiente y crédito para Nano Café; crédito y derechos de Bvlgari. Las fotografías existentes de terceros conservan los avisos siguientes hasta documentar sus permisos o sustituirlas.
-- Editar el kit bge4ydv en Adobe Fonts para dejar solo Kepler 3 Display 400 normal/itálica con font-display swap. No se cambió la configuración de la cuenta Adobe. No se agregó un corte de texto.
-- Regenerar social-card.png al recibir su bajada aprobada. La imagen actual se conserva provisionalmente; el marcador O-01 bloquea producción.
-- Comprobar en Netlify que VITE_NEWSLETTER_ENABLED no esté definida globalmente ni en producción. La configuración del repositorio solo la define para Deploy Preview. Lucas habilita la detección de Forms y decide su activación final después de aprobar privacidad.
-- El formulario registra solicitudes, sin plataforma de envío ni doble opt-in. No se hizo ningún envío de prueba con datos personales.
-- Completar revisión visual a 360–1920px, teclado, contraste, fuentes en tres motores y Lighthouse mobile (accesibilidad/SEO ≥95, CLS <0,05 y LCP <2,5s).
-
-## Avisos de contenido e imágenes
-
-- hermes-vitrina-como-relato: bajada de 17 palabras (orientación: 25–50)
-- hermes-vitrina-como-relato: falta seoTitle
-- hermes-vitrina-como-relato: falta metaDescription
-- bvlgari-del-hotel-al-objeto: bajada de 16 palabras (orientación: 25–50)
-- bvlgari-del-hotel-al-objeto: falta seoTitle
-- bvlgari-del-hotel-al-objeto: falta metaDescription
-- bvlgari-del-hotel-al-objeto: sin crédito: /perfumes/bvlgari-the-imperial-banner.jpg
-- bvlgari-del-hotel-al-objeto: derechos pendientes: /perfumes/bvlgari-the-imperial-banner.jpg
-- la-patisserie-recoleta: bajada de 17 palabras (orientación: 25–50)
-- la-patisserie-recoleta: falta seoTitle
-- la-patisserie-recoleta: falta metaDescription
-- la-patisserie-recoleta: derechos pendientes: /gastronomia/la-patisserie-recoleta.jpg
-- presencia-gran-cafe: bajada de 20 palabras (orientación: 25–50)
-- presencia-gran-cafe: falta seoTitle
-- presencia-gran-cafe: falta metaDescription
-- presencia-gran-cafe: derechos pendientes: /gastronomia/presencia-gran-cafe.jpg
-- casa-cavia: bajada de 19 palabras (orientación: 25–50)
-- casa-cavia: falta seoTitle
-- casa-cavia: falta metaDescription
-- casa-cavia: derechos pendientes: /gastronomia/casa-cavia.jpg
-- amayta: bajada de 15 palabras (orientación: 25–50)
-- amayta: falta seoTitle
-- amayta: falta metaDescription
-- amayta: derechos pendientes: /gastronomia/amayta.jpg
-- shelter-coffee: bajada de 19 palabras (orientación: 25–50)
-- shelter-coffee: falta seoTitle
-- shelter-coffee: falta metaDescription
-- shelter-coffee: derechos pendientes: /gastronomia/shelter-coffee.jpg
-- eau-parfumee-the-imperial: bajada de 15 palabras (orientación: 25–50)
-- eau-parfumee-the-imperial: falta seoTitle
-- eau-parfumee-the-imperial: falta metaDescription
-- eau-parfumee-the-imperial: sin crédito: /perfumes/bvlgari-the-imperial-banner.jpg
-- eau-parfumee-the-imperial: derechos pendientes: /perfumes/bvlgari-the-imperial-banner.jpg
-- nano-cafe: bajada de 12 palabras (orientación: 25–50)
-- nano-cafe: falta seoTitle
-- nano-cafe: falta metaDescription
-- nano-cafe: sin crédito: /gastronomia/nano-cafe-croissant.jpg
-- nano-cafe: derechos pendientes: /gastronomia/nano-cafe-croissant.jpg
-- nano-cafe: imagen menor de 960px: /gastronomia/nano-cafe-croissant.jpg
-- nano-cafe: sin crédito: /gastronomia/nano-cafe-barra.jpg
-- nano-cafe: derechos pendientes: /gastronomia/nano-cafe-barra.jpg
-- nano-cafe: imagen menor de 960px: /gastronomia/nano-cafe-barra.jpg
-- nano-cafe: sin crédito: /gastronomia/nano-cafe-estanteria.jpg
-- nano-cafe: derechos pendientes: /gastronomia/nano-cafe-estanteria.jpg
-- nano-cafe: imagen menor de 960px: /gastronomia/nano-cafe-estanteria.jpg
-
-## Referencia técnica
-
-Netlify Image CDN: https://docs.netlify.com/build/image-cdn/overview/
+1. Fotografía documental luminosa para el hero (≥2400×1350), con autoría y derechos, y permisos o reemplazos propios para las fichas. No se inventaron créditos ni se generaron fotografías que aparenten documentar esos lugares. El sitio funciona con la portada tipográfica y las fichas sin esas imágenes.
+2. Acceso a la cuenta propietaria de Adobe Fonts para depurar el kit `bge4ydv` y ajustar `font-display`. La familia CSS correcta es Kepler 3 Display; no se agregó otro corte ni se modificó una suscripción.
+3. Medición Lighthouse y comprobación de fuentes en Chrome, Safari y Firefox. No se presentan puntuaciones ni métricas sin medir.
+4. Comprobar detección y retención de Forms en el panel antes de habilitar producción; no se hicieron envíos de prueba con datos personales.
 
 ## Publicación
 
-No se publicó en producción ni se cambió la rama principal. Esta revisión permanece bloqueada para producción hasta recibir los textos y el OK de Lucas.
-
-## Verificación del Deploy Preview
-
-Preview: https://deploy-preview-2--le-carnet.netlify.app/
-
-- Netlify completó el primer deploy de revisión.
-- Se inspeccionaron portada en 1280px y 390px y menú móvil. En esas vistas no hubo scroll horizontal; el fondo es blanco y la familia CSS declarada es Kepler 3 Display.
-- El menú enfoca el primer universo; Shift+Tab vuelve a Cerrar y de allí al último enlace. Escape cierra y devuelve el foco a Menú; se restaura el scroll del cuerpo.
-- El preview tiene noindex. El formulario aparece allí, sin envíos de prueba.
-- La URL antigua de Casa Cavia llega a su nueva ruta. La comprobación detectó que los comodines forzados también interceptaban fotos JPG; se sustituyeron por entradas exactas para cada ficha publicada. Se agregó regresión para que las rutas de imágenes no redirijan. Esta adaptación conserva las redirecciones de contenido y sus códigos 301 sin romper recursos estáticos.
-- La revisión completa de Lighthouse, 360–1920px y los tres motores sigue pendiente; no se presentan métricas no medidas.
+La rama principal y la web pública permanecen intactas. No se fusionó la PR ni se publicó en producción. La aprobación de Lucas sigue pendiente.

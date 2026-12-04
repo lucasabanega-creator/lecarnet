@@ -1,12 +1,10 @@
 import { PUBLICADAS } from "../src/data/editorial.js";
+const paired=(from,to)=>["","/"].map(end=>[from+end,to]);
 export const redirects=[
- ...PUBLICADAS.filter(p=>p.cat).flatMap(p=>["","/"].map(end=>[`/${p.cat}/${p.slug}${end}`,`/${p.universo}/${p.slug}/`])),
- ["/experiencias","/selecciones/"],["/experiencias/","/selecciones/"],
- ["/gastronomia","/gastronomy-art-of-living/"],["/gastronomia/","/gastronomy-art-of-living/"],
- ["/perfumes","/fashion-beauty/"],["/perfumes/","/fashion-beauty/"],
- ...["richemont-crecer-y-conservar-margen","hermes-vitrina-como-relato","bvlgari-del-hotel-al-objeto"].flatMap(slug=>["","/"].map(end=>[`/notas/${slug}${end}`,slug.startsWith("richemont")?"/fashion-beauty/":`/fashion-beauty/${slug}/`]))
+ ...PUBLICADAS.filter(p=>p.cat).flatMap(p=>paired(`/${p.cat}/${p.slugAnterior}`,`/${p.universo}/${p.slug}/`)),
+ ...PUBLICADAS.filter(p=>p.slugAnterior!==p.slug).flatMap(p=>paired(`/${p.universo}/${p.slugAnterior}`,`/${p.universo}/${p.slug}/`)),
+ ...paired("/experiencias","/selecciones/"),...paired("/gastronomia","/gastronomy-art-of-living/"),...paired("/perfumes","/fashion-beauty/"),
+ ...paired("/notas/richemont-crecer-y-conservar-margen","/fashion-beauty/"),
+ ...PUBLICADAS.filter(p=>!p.cat).flatMap(p=>paired(`/notas/${p.slugAnterior}`,`/${p.universo}/${p.slug}/`))
 ];
-export function redirectedPath(path){
- const exact=redirects.find(([from])=>from===path);if(exact)return exact[1];
- return null;
-}
+export function redirectedPath(path){return redirects.find(([from])=>from===path)?.[1]||null;}
