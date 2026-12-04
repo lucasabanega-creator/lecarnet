@@ -173,3 +173,14 @@ Netlify Image CDN: https://docs.netlify.com/build/image-cdn/overview/
 ## Publicación
 
 No se publicó en producción ni se cambió la rama principal. Esta revisión permanece bloqueada para producción hasta recibir los textos y el OK de Lucas.
+
+## Verificación del Deploy Preview
+
+Preview: https://deploy-preview-2--le-carnet.netlify.app/
+
+- Netlify completó el primer deploy de revisión.
+- Se inspeccionaron portada en 1280px y 390px y menú móvil. En esas vistas no hubo scroll horizontal; el fondo es blanco y la familia CSS declarada es Kepler 3 Display.
+- El menú enfoca el primer universo; Shift+Tab vuelve a Cerrar y de allí al último enlace. Escape cierra y devuelve el foco a Menú; se restaura el scroll del cuerpo.
+- El preview tiene noindex. El formulario aparece allí, sin envíos de prueba.
+- La URL antigua de Casa Cavia llega a su nueva ruta. La comprobación detectó que los comodines forzados también interceptaban fotos JPG; se sustituyeron por entradas exactas para cada ficha publicada. Se agregó regresión para que las rutas de imágenes no redirijan. Esta adaptación conserva las redirecciones de contenido y sus códigos 301 sin romper recursos estáticos.
+- La revisión completa de Lighthouse, 360–1920px y los tres motores sigue pendiente; no se presentan métricas no medidas.

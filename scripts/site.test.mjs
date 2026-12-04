@@ -30,6 +30,8 @@ test("Richemont is archived, absent from pages and client JS, and redirects dire
  assert.equal(redirectedPath("/notas/richemont-crecer-y-conservar-margen/"),"/fashion-beauty/");
  assert.equal(redirectedPath("/notas/richemont-crecer-y-conservar-margen"),"/fashion-beauty/");
  assert.equal(redirectedPath("/gastronomia/casa-cavia"),"/gastronomy-art-of-living/casa-cavia/");
+ assert.equal(redirectedPath("/gastronomia/casa-cavia.jpg"),null);
+ assert.equal(redirectedPath("/perfumes/bvlgari-the-imperial-banner.jpg"),null);
 });
 test("Sitemap matches published routes and includes lastmod",async()=>{
  const xml=await readFile("dist/sitemap.xml","utf8"),urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);

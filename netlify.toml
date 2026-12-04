@@ -22,6 +22,90 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[redirects]]
+  from = "/gastronomia/la-patisserie-recoleta"
+  to = "/gastronomy-art-of-living/la-patisserie-recoleta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/la-patisserie-recoleta/"
+  to = "/gastronomy-art-of-living/la-patisserie-recoleta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/presencia-gran-cafe"
+  to = "/gastronomy-art-of-living/presencia-gran-cafe/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/presencia-gran-cafe/"
+  to = "/gastronomy-art-of-living/presencia-gran-cafe/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/casa-cavia"
+  to = "/gastronomy-art-of-living/casa-cavia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/casa-cavia/"
+  to = "/gastronomy-art-of-living/casa-cavia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/amayta"
+  to = "/gastronomy-art-of-living/amayta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/amayta/"
+  to = "/gastronomy-art-of-living/amayta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/shelter-coffee"
+  to = "/gastronomy-art-of-living/shelter-coffee/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/shelter-coffee/"
+  to = "/gastronomy-art-of-living/shelter-coffee/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/perfumes/eau-parfumee-the-imperial"
+  to = "/fashion-beauty/eau-parfumee-the-imperial/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/perfumes/eau-parfumee-the-imperial/"
+  to = "/fashion-beauty/eau-parfumee-the-imperial/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/nano-cafe"
+  to = "/gastronomy-art-of-living/nano-cafe/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gastronomia/nano-cafe/"
+  to = "/gastronomy-art-of-living/nano-cafe/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/experiencias"
   to = "/selecciones/"
   status = 301
@@ -90,30 +174,6 @@
 [[redirects]]
   from = "/notas/bvlgari-del-hotel-al-objeto/"
   to = "/fashion-beauty/bvlgari-del-hotel-al-objeto/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/gastronomia/:slug"
-  to = "/gastronomy-art-of-living/:slug/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/gastronomia/:slug/"
-  to = "/gastronomy-art-of-living/:slug/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/perfumes/:slug"
-  to = "/fashion-beauty/:slug/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/perfumes/:slug/"
-  to = "/fashion-beauty/:slug/"
   status = 301
   force = true
 

@@ -1,4 +1,6 @@
+import { PUBLICADAS } from "../src/data/editorial.js";
 export const redirects=[
+ ...PUBLICADAS.filter(p=>p.cat).flatMap(p=>["","/"].map(end=>[`/${p.cat}/${p.slug}${end}`,`/${p.universo}/${p.slug}/`])),
  ["/experiencias","/selecciones/"],["/experiencias/","/selecciones/"],
  ["/gastronomia","/gastronomy-art-of-living/"],["/gastronomia/","/gastronomy-art-of-living/"],
  ["/perfumes","/fashion-beauty/"],["/perfumes/","/fashion-beauty/"],
@@ -6,6 +8,5 @@ export const redirects=[
 ];
 export function redirectedPath(path){
  const exact=redirects.find(([from])=>from===path);if(exact)return exact[1];
- const match=path.match(/^\/(gastronomia|perfumes)\/([^/]+)\/?$/);
- return match?`/${match[1]==="perfumes"?"fashion-beauty":"gastronomy-art-of-living"}/${match[2]}/`:null;
+ return null;
 }
