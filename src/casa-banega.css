@@ -59,3 +59,19 @@ section.categories,section.latest,section.selections-home{padding-block:var(--s-
 @media(max-width:760px){.universe-feature{width:100%}.universe-feature h2{font-size:1.9rem}}
 
 .sobre-grid{margin-bottom:var(--s-6)}.about-universes{padding-block:var(--s-7)}.about-universes>h2{margin-bottom:var(--s-5)}.archive-revisions ul{padding:0;list-style:none}.archive-revisions li{display:flex;flex-wrap:wrap;gap:var(--s-2);border-top:1px solid var(--hairline);padding-block:var(--s-3);font:400 14px/1.6 var(--sans)}.archive-revisions li>a{flex:1 1 200px}.archive-revisions li>span{color:var(--tobacco)}.collection-empty{max-width:var(--read);margin-bottom:var(--s-4)}.research-note>.kicker{margin-bottom:var(--s-2)}
+
+/* Casa Banega — December 2026 seasonal art direction. */
+.cb-root:not(.festive-expired) .site-header{background:#faf8f4}
+.cb-root:not(.festive-expired) .menu-toggle,.cb-root:not(.festive-expired) .mobile-nav{background:#faf8f4}
+.cb-root:not(.festive-expired) .wordmark:after{content:"";display:inline-block;width:7px;height:7px;margin-left:12px;vertical-align:2px;border:1px solid #937342;transform:rotate(45deg)}
+.cb-root:not(.festive-expired) .universe-nav{border-color:#d9cdbb}
+.cb-root:not(.festive-expired) .hero-copy>.kicker{color:#735b3e}
+.cb-root:not(.festive-expired) .site-footer{background:#faf8f4}
+.festive-signoff{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gutter);padding:0 0 var(--s-5);margin-bottom:var(--s-5);border-bottom:1px solid #d9cdbb}
+.festive-signoff p{font:400 clamp(1.65rem,3vw,2.7rem)/1.14 var(--serif);color:#303a32}
+.festive-signoff .kicker{color:#735b3e;text-align:right}
+.festive-letter{padding:var(--s-5) 0;text-align:center;border-top:1px solid #d9cdbb}
+.festive-letter h2{font:400 clamp(2.5rem,5vw,4.6rem)/1.05 var(--serif);color:#303a32;margin:var(--s-3) auto;max-width:17ch}
+.festive-letter>p:last-child{max-width:48ch;margin:auto;color:var(--tobacco)}
+.festive-expired [data-festive],.festive-expired section[aria-labelledby="festive-title"]{display:none!important}
+@media(max-width:760px){.festive-signoff{grid-template-columns:1fr;gap:12px}.festive-signoff .kicker{text-align:left}}
